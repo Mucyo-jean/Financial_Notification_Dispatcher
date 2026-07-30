@@ -82,14 +82,3 @@ jobs:
           path: coverage_html/
           retention-days: 30
 
-
-      # Step 8: Upload Test Results (only if files exist)
-      - name: Upload Test Results
-        uses: actions/upload-artifact@v4
-        with:
-          name: test-results-py${{ matrix.python-version }}
-          path: |
-            test_results_unit.xml
-            test_results_integration.xml
-          retention-days: 30
-          if-no-files-found: ignore
